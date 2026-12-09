@@ -1,0 +1,192 @@
+/* muse-ui.css — Jeff's shared style library (v1, Dec 9, 2026)
+ *
+ * One set of tokens and button styles for all of Jeff's games and apps.
+ * Source of truth: the Cross Math game's look, which Jeff picked over the
+ * Chess game's rendering. New games reuse this file; they do not invent
+ * their own button styles or icon colours.
+ *
+ * How to use:
+ *   1. Copy icons/sprite.svg into the project (or link the individual
+ *      icons/*.svg files) and include this stylesheet.
+ *   2. An icon button is: <button class="btn icon-btn"><svg><use href="#sound-on"/></svg></button>
+ *   3. Sound toggle: one button, both glyphs inside, aria-pressed flips
+ *      which one shows (see .sound-btn below). Never swap emoji text.
+ *   4. Language button: globe + <span class="lang-code">EN</span> label.
+ */
+
+:root {
+  /* Light theme (default) — from the Cross Math game. */
+  --bg: #f8f4ea;
+  --panel: #fffdf6;
+  --ink: #33302a;
+  --ink-soft: #6f6a5c;
+  --line: #ddd3b8;
+  --given-bg: #f6dc9a;
+  --given-line: #d3af55;
+  --given-ink: #3d2f10;
+  --op-bg: #f1cf7e;
+  --blank-bg: #fffef9;
+  --blank-line: #c9bd97;
+  --filled-bg: #dcf2e1;
+  --filled-line: #8fc7a0;
+  --filled-ink: #166534;
+  --accent: #d97706;
+  --accent-ink: #ffffff;
+  --tile-bg: #e7f6ec;
+  --tile-line: #79b78d;
+  --tile-ink: #14713c;
+  --danger: #dc2626;
+  --danger-bg: #fde8e8;
+  --sort-ink: #3355c4; /* blue used for icon buttons: sound, language, reset */
+  --overlay-bg: rgba(248, 244, 234, 0.97);
+  --shadow: 0 10px 28px rgba(93, 74, 28, 0.14);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #191a16;
+    --panel: #22241e;
+    --ink: #ece7d8;
+    --ink-soft: #a79f8a;
+    --line: #454133;
+    --given-bg: #66531c;
+    --given-line: #8a6f27;
+    --given-ink: #ffe9a8;
+    --op-bg: #59481a;
+    --blank-bg: #26281f;
+    --blank-line: #5b553d;
+    --filled-bg: #1d4630;
+    --filled-line: #2f7a4c;
+    --filled-ink: #a9e6bb;
+    --accent: #f59e0b;
+    --accent-ink: #231a02;
+    --tile-bg: #173326;
+    --tile-line: #2f7a4c;
+    --tile-ink: #8fe3ae;
+    --danger: #f87171;
+    --danger-bg: #4a1f1f;
+    --sort-ink: #93aef5;
+    --overlay-bg: rgba(25, 26, 22, 0.97);
+    --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ---------- Buttons ---------- */
+/* .btn is the one button every game uses: 1px border, 10px radius,
+   40px minimum height, label + optional icon with a 6px gap. */
+.btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn:hover { border-color: var(--accent); }
+
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Icon-only buttons (sound, language, reset, undo, hint, ...): the same
+   .btn box, narrower padding, icon in --sort-ink blue, 20px glyph.
+   The button itself never highlights or dims — only the glyph changes
+   (sound on/off, pause/play, fullscreen in/out). */
+.icon-btn { color: var(--sort-ink); padding: 8px 10px; justify-content: center; }
+.icon-btn svg { width: 20px; height: 20px; display: block; flex: none; }
+
+/* Sound toggle: both glyphs live in the button; aria-pressed="false"
+   (muted) shows sound-off, otherwise sound-on. */
+.sound-btn { color: var(--sort-ink); padding: 8px 10px; justify-content: center; }
+.sound-btn svg { width: 20px; height: 20px; display: block; flex: none; }
+.sound-btn .icon-sound-off { display: none; }
+.sound-btn[aria-pressed="false"] .icon-sound-on { display: none; }
+.sound-btn[aria-pressed="false"] .icon-sound-off { display: block; }
+
+/* Language button: blue globe + the current language code (EN / 中文). */
+.lang-btn { color: var(--sort-ink); padding: 8px 10px; justify-content: center; gap: 6px; }
+.lang-btn svg { width: 20px; height: 20px; display: block; flex: none; }
+.lang-btn .lang-code { font-size: 13px; line-height: 1; color: var(--ink); }
+
+/* Language popup menu (sits under the language button). */
+.lang-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  display: none;
+  flex-direction: column;
+  min-width: 130px;
+  padding: 4px;
+  z-index: 10;
+}
+.lang-menu.show { display: flex; }
+.lang-menu button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.lang-menu button:hover { background: var(--bg); }
+.lang-menu button[aria-checked="true"] { background: var(--given-bg); color: var(--given-ink); }
+.lang-menu button .check { visibility: hidden; font-size: 14px; }
+.lang-menu button[aria-checked="true"] .check { visibility: visible; }
+
+/* ---------- Difficulty pills ---------- */
+/* Segmented control: one selected pill gets the given (yellow) fill. */
+.difficulties {
+  display: flex;
+  gap: 6px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 14px;
+}
+.difficulties button {
+  flex: 1;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: inherit;
+  font-size: 15px;
+  padding: 8px 0;
+  min-height: 40px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.difficulties button[aria-pressed="true"] {
+  background: var(--given-bg);
+  color: var(--given-ink);
+}

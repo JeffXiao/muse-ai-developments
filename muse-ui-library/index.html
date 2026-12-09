@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muse UI Library — icons &amp; styles</title>
+<link rel="stylesheet" href="styles/muse-ui.css">
+<style>
+  body { max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 32px 0 12px; }
+  p.sub { color: var(--ink-soft); margin: 0 0 8px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; }
+  .cell { border: 1px solid var(--line); background: var(--panel); border-radius: 10px;
+    padding: 14px 6px 10px; text-align: center; }
+  .cell svg { width: 28px; height: 28px; color: var(--sort-ink); }
+  .cell span { display: block; font-size: 12px; margin-top: 8px; }
+  .cell em { display: block; font-style: normal; font-size: 11px; color: var(--ink-soft); }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .demo { border: 1px solid var(--line); background: var(--panel); border-radius: 12px; padding: 16px; }
+  .note { font-size: 13px; color: var(--ink-soft); }
+  code { background: var(--given-bg); color: var(--given-ink); padding: 1px 5px; border-radius: 5px; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="back" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></symbol>
+  <symbol id="calendar" viewBox="0 0 24 24" fill="currentColor"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M4 12.5l5 5L20 6.5"/>
+  </symbol>
+  <symbol id="clock" viewBox="0 0 24 24" fill="currentColor">
+    <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+  </symbol>
+  <symbol id="close" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M5 5l14 14M19 5L5 19"/>
+  </symbol>
+  <symbol id="flip" viewBox="0 0 24 24" fill="currentColor"><path d="M16 17.01V10h-2v7.01h-3L15 21l4-3.99h-3zM9 3 5 6.99h3V14h2V6.99h3L9 3z"/></symbol>
+  <symbol id="fullscreen" viewBox="0 0 24 24" fill="currentColor"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></symbol>
+  <symbol id="fullscreen-exit" viewBox="0 0 24 24" fill="currentColor"><path d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.92 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82C10.52 6.57 11.17 5.24 12 4.04zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A8.03 8.03 0 0 1 5.08 16zm2.95-8H5.08a8.03 8.03 0 0 1 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zm2.34-3.96c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38zm.25 3.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24" fill="currentColor"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></symbol>
+  <symbol id="hint" viewBox="0 0 24 24" fill="currentColor"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7zm2.85 11.1l-.85.6V16h-4v-2.3l-.85-.6A4.997 4.997 0 0 1 7 9c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.63-.8 3.16-2.15 4.1z"/></symbol>
+  <symbol id="new" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></symbol>
+  <symbol id="notes" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17 3l4 4L8 20l-5 1 1-5L17 3z"/><path d="M15 5l4 4"/>
+  </symbol>
+  <symbol id="pause" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></symbol>
+  <symbol id="person" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24" fill="currentColor"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35Z"/></symbol>
+  <symbol id="share" viewBox="0 0 24 24" fill="currentColor"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></symbol>
+  <symbol id="solve" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M5 21V4"/><path d="M5 5h12l-2.5 3.5L17 12H5"/>
+  </symbol>
+  <symbol id="sort" viewBox="0 0 301.219 301.219" fill="currentColor"><path d="M159.365,23.736v-10c0-5.523-4.477-10-10-10H10c-5.523,0-10,4.477-10,10v10c0,5.523,4.477,10,10,10h139.365 C154.888,33.736,159.365,29.259,159.365,23.736z"/><path d="M130.586,66.736H10c-5.523,0-10,4.477-10,10v10c0,5.523,4.477,10,10,10h120.586c5.523,0,10-4.477,10-10v-10 C140.586,71.213,136.109,66.736,130.586,66.736z"/><path d="M111.805,129.736H10c-5.523,0-10,4.477-10,10v10c0,5.523,4.477,10,10,10h101.805c5.523,0,10-4.477,10-10v-10 C121.805,134.213,117.328,129.736,111.805,129.736z"/><path d="M93.025,199.736H10c-5.523,0-10,4.477-10,10v10c0,5.523,4.477,10,10,10h83.025c5.522,0,10-4.477,10-10v-10 C103.025,204.213,98.548,199.736,93.025,199.736z"/><path d="M74.244,262.736H10c-5.523,0-10,4.477-10,10v10c0,5.523,4.477,10,10,10h64.244c5.522,0,10-4.477,10-10v-10 C84.244,267.213,79.767,262.736,74.244,262.736z"/><path d="M298.29,216.877l-7.071-7.071c-1.875-1.875-4.419-2.929-7.071-2.929c-2.652,0-5.196,1.054-7.072,2.929l-34.393,34.393 V18.736c0-5.523-4.477-10-10-10h-10c-5.523,0-10,4.477-10,10v225.462l-34.393-34.393c-1.876-1.875-4.419-2.929-7.071-2.929 c-2.652,0-5.196,1.054-7.071,2.929l-7.072,7.071c-3.904,3.905-3.904,10.237,0,14.142l63.536,63.536 c1.953,1.953,4.512,2.929,7.071,2.929c2.559,0,5.119-0.976,7.071-2.929l63.536-63.536 C302.195,227.113,302.195,220.781,298.29,216.877z"/></symbol>
+  <symbol id="sound-off" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 12A4.5 4.5 0 0 0 14 7.97v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.796 8.796 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3 3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4 9.91 6.09 12 8.18V4z"/></symbol>
+  <symbol id="sound-on" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></symbol>
+  <symbol id="undo" viewBox="0 0 24 24" fill="currentColor"><path d="M10 9V5l-7 7 7 7v-4.1c5 0 8.5 1.6 11 5.1-1-5-4-10-11-11z"/></symbol>
+</svg>
+
+<h1>Muse UI Library</h1>
+<p class="sub">Jeff's shared icon + style library, v1 — Dec 9, 2026. One sprite, one stylesheet, reused by every game. New games take icons and buttons from here; they don't draw their own.</p>
+<p class="sub">Source games: Cross Math (canonical where icons differed), Chess, Sudoku. Dark mode follows the system setting.</p>
+
+<h2>Icons — 23, from <code>icons/sprite.svg</code></h2>
+<div class="grid">
+      <div class="cell"><svg><use href="#back"/></svg><span>back</span><em>cross-math</em></div>
+      <div class="cell"><svg><use href="#calendar"/></svg><span>calendar</span><em>cross-math</em></div>
+      <div class="cell"><svg><use href="#check"/></svg><span>check</span><em>sudoku</em></div>
+      <div class="cell"><svg><use href="#clock"/></svg><span>clock</span><em>sudoku</em></div>
+      <div class="cell"><svg><use href="#close"/></svg><span>close</span><em>sudoku</em></div>
+      <div class="cell"><svg><use href="#flip"/></svg><span>flip</span><em>chess</em></div>
+      <div class="cell"><svg><use href="#fullscreen"/></svg><span>fullscreen</span><em>cross-math</em></div>
+      <div class="cell"><svg><use href="#fullscreen-exit"/></svg><span>fullscreen-exit</span><em>cross-math</em></div>
+      <div class="cell"><svg><use href="#globe"/></svg><span>globe</span><em>cross-math</em></div>
+      <div class="cell"><svg><use href="#grid"/></svg><span>grid</span><em>cross-math</em></div>
+      <div class="cell"><svg><use href="#hint"/></svg><span>hint</span><em>cross-math</em></div>
+      <div class="cell"><svg><use href="#new"/></svg><span>new</span><em>chess</em></div>
+      <div class="cell"><svg><use href="#notes"/></svg><span>notes</span><em>sudoku</em></div>
+      <div class="cell"><svg><use href="#pause"/></svg><span>pause</span><em>cross-math</em></div>
+      <div class="cell"><svg><use href="#person"/></svg><span>person</span><em>cross-math</em></div>
+      <div class="cell"><svg><use href="#play"/></svg><span>play</span><em>cross-math</em></div>
+      <div class="cell"><svg><use href="#reset"/></svg><span>reset</span><em>cross-math</em></div>
+      <div class="cell"><svg><use href="#share"/></svg><span>share</span><em>chess</em></div>
+      <div class="cell"><svg><use href="#solve"/></svg><span>solve</span><em>sudoku</em></div>
+      <div class="cell"><svg><use href="#sort"/></svg><span>sort</span><em>cross-math</em></div>
+      <div class="cell"><svg><use href="#sound-off"/></svg><span>sound-off</span><em>cross-math</em></div>
+      <div class="cell"><svg><use href="#sound-on"/></svg><span>sound-on</span><em>cross-math</em></div>
+      <div class="cell"><svg><use href="#undo"/></svg><span>undo</span><em>cross-math</em></div>
+</div>
+
+<h2>Buttons</h2>
+<div class="demo">
+  <div class="row">
+    <button class="btn icon-btn" aria-label="Sound on"><svg><use href="#sound-on"/></svg></button>
+    <button class="btn sound-btn" aria-pressed="false" aria-label="Sound off"><svg class="icon-sound-on"><use href="#sound-on"/></svg><svg class="icon-sound-off"><use href="#sound-off"/></svg></button>
+    <button class="btn lang-btn"><svg><use href="#globe"/></svg><span class="lang-code">EN</span></button>
+    <button class="btn lang-btn"><svg><use href="#globe"/></svg><span class="lang-code">&#20013;&#25991;</span></button>
+    <button class="btn icon-btn" aria-label="Reset"><svg><use href="#reset"/></svg></button>
+    <button class="btn icon-btn" aria-label="Undo"><svg><use href="#undo"/></svg></button>
+    <button class="btn icon-btn" aria-label="Hint"><svg><use href="#hint"/></svg></button>
+    <button class="btn">Plain button</button>
+    <button class="btn primary">Primary</button>
+  </div>
+  <p class="note">Sound button: one button, both glyphs inside, <code>aria-pressed</code> flips which shows. Language button: globe + language code.</p>
+</div>
+
+<h2>Difficulty pills</h2>
+<div class="demo">
+  <div class="difficulties" style="margin-bottom:0">
+    <button>Easy</button><button aria-pressed="true">Medium</button><button>Hard</button><button>Expert</button>
+  </div>
+</div>
+
+<h2>How to reuse</h2>
+<p class="note">1. Copy <code>icons/sprite.svg</code> and <code>styles/muse-ui.css</code> into the project.
+2. Inline the sprite once per page (or reference it), then use <code>&lt;svg&gt;&lt;use href="#sound-on"/&gt;&lt;/svg&gt;</code>.
+3. Style buttons with <code>.btn</code>, <code>.icon-btn</code>, <code>.sound-btn</code>, <code>.lang-btn</code>, <code>.difficulties</code>.
+4. To add an icon: add the symbol to <code>icons/sprite.svg</code> and an individual file in <code>icons/</code>, and list it in this catalog.</p>
+
+<script src="icons/sprite.svg" type="image/svg+xml" style="display:none"></script>
+<!-- sprite inlined for this preview page -->
+</body>
+</html>
